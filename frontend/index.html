@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Inventory System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <h2>Smart Inventory System</h2>
+    </nav>
+
+    <!-- Login Card -->
+    <section class="login-page">
+
+        <div class="login-box">
+
+            <h1>Welcome Back 👋</h1>
+            <p>Login to continue</p>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Username">
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password">
+
+            <h3 class="role-title">Login As</h3>
+
+            <div class="role-selection">
+
+    <label class="radio-option">
+        <input type="radio" name="role" value="USER" checked>
+        <span>User</span>
+    </label>
+
+    <label class="radio-option">
+        <input type="radio" name="role" value="ADMIN">
+        <span>Admin</span>
+    </label>
+
+</div>
+
+            <button onclick="login()">
+                Login
+            </button>
+
+            <p class="signup-link">
+                Don't have an account?
+                <a href="signup.html">
+                    Create Account
+                </a>
+            </p>
+
+            <p class="signup-link">
+                <a href="#">
+                    Forgot Password?
+                </a>
+            </p>
+
+            <p id="loginMessage" class="error"></p>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

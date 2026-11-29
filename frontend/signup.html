@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+
+<h2>Smart Inventory System</h2>
+
+<div>
+
+<a href="login.html">← Back</a>
+
+</div>
+
+</nav>
+
+<!-- Signup Form -->
+
+<section class="login-page">
+
+<div class="login-box">
+
+<h1>Create Account</h1>
+
+<p>Register to continue shopping</p>
+
+<input
+type="text"
+id="fullname"
+placeholder="Full Name">
+
+<input
+type="email"
+id="email"
+placeholder="Email Address">
+
+<input
+type="text"
+id="username"
+placeholder="Username">
+
+<input
+type="password"
+id="password"
+placeholder="Password">
+
+<input
+type="password"
+id="confirmPassword"
+placeholder="Confirm Password">
+
+<button onclick="signup()">
+Create Account
+</button>
+
+<p class="signup-link">
+
+Already have an account?
+
+<a href="userlogin.html">
+Login
+</a>
+
+</p>
+
+<p id="signupMessage" class="error"></p>
+
+</div>
+
+</section>
+
+<script>
+
+async function signup()
+{
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    const response = await fetch("http://localhost:8080/users/signup",
+    {
+        method: "POST",
+
+        headers:
+        {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(
+        {
+            username: username,
+            password: password,
+            role: "USER"
+        })
+    });
+
+    const message = await response.text();
+
+    document.getElementById("signupMessage").innerHTML = message;
+}
+
+</script>
+
+</body>
+
+</html>

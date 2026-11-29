@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Product</title>
+</head>
+
+<body>
+
+    <h2>Add Test Product</h2>
+
+    <button onclick="addProduct()">Add HP Laptop</button>
+
+    <script>
+
+        async function addProduct() {
+
+            const product = {
+                name: "HP Pavilion Laptop",
+                category: "Laptop",
+                price: 55000,
+                stock: 20,
+                sold: 0,
+                description: "HP Pavilion Laptop with Intel Core i7 Processor.",
+                image: "laptop1.jpg"
+            };
+
+            const response = await fetch("http://localhost:8080/products", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(product)
+            });
+
+            const result = await response.json();
+
+            console.log(result);
+
+            alert("Product added successfully!");
+        }
+
+    </script>
+
+</body>
+</html>

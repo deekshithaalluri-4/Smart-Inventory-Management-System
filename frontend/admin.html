@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+    <h2>Smart Inventory</h2>
+
+    <div class="nav-links">
+        <a href="index.html">Customer View</a>
+        <a href="#" onclick="logout(); return false;">Logout</a>
+    </div>
+</nav>
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="admin-header">
+
+        <div>
+
+            <h1>Admin Dashboard</h1>
+
+            <p>Monitor inventory, sales and demand forecasting</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <section class="admin-cards">
+
+        <div class="admin-card">
+
+            <div class="card-icon">📦</div>
+
+            <div>
+
+                <p>Total Products</p>
+
+                <h2 id="totalProducts">0</h2>
+
+                <span>Available Products</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-card">
+
+            <div class="card-icon">📈</div>
+
+            <div>
+
+                <p>Total Sales</p>
+
+                <h2 id="totalSales">0</h2>
+
+                <span>Products Sold</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-card">
+
+            <div class="card-icon">💰</div>
+
+            <div>
+
+                <p>Revenue</p>
+
+              <h2 id="totalRevenue">₹0</h2>
+
+                <span>Total Earnings</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-card">
+
+            <div class="card-icon">🛒</div>
+
+            <div>
+
+                <p>Total Orders</p>
+
+                <h2 id="totalOrders">0</h2>
+
+                <span>Completed Orders</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-card warning-card">
+
+            <div class="card-icon">⚠️</div>
+
+            <div>
+
+                <p>Low Stock</p>
+
+                <h2 id="lowStock">0</h2>
+
+                <span>Need Restocking</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-card danger-card">
+
+            <div class="card-icon">❌</div>
+
+            <div>
+
+                <p>Out Of Stock</p>
+
+                <h2 id="outOfStock">0</h2>
+
+                <span>Unavailable</span>
+
+            </div>
+
+        </div>
+
+
+        
+<div class="admin-card">
+    <div class="card-icon">🔮</div>
+
+    <div>
+        <p>Product-wise Demand Forecast</p>
+        <h2>Next Month</h2>
+        <span>Estimated demand and restocking suggestions</span>
+    </div>
+</div>
+
+        <div class="admin-card">
+
+            <div class="card-icon">🏆</div>
+
+            <div>
+
+                <p>Top Product</p>
+
+                <h2 id="topProduct">Loading...</h2>
+
+                <span>Highest Selling</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<!-- PRODUCT DEMAND PREDICTION MODULE -->
+
+<section class="demand-prediction-section">
+
+    <div class="section-heading">
+        <h2>🔮 Product Demand Prediction</h2>
+        <p>Predict the demand for a particular product and month</p>
+    </div>
+
+    <div class="demand-prediction-form">
+
+        <div class="form-group">
+            <label for="forecastProduct">Select Product</label>
+
+            <select id="forecastProduct">
+                <option value="">Loading products...</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="forecastMonth">Select Month</label>
+
+            <input
+                type="month"
+                id="forecastMonth"
+            >
+        </div>
+
+        <button
+            type="button"
+            id="predictDemandBtn"
+            onclick="predictProductDemand()">
+            Check Demand
+        </button>
+
+    </div>
+
+    <div id="individualForecastResult" class="individual-forecast-result">
+        <p>Select a product and month to view its demand prediction.</p>
+    </div>
+
+</section>
+
+<!-- PRODUCT-WISE DEMAND FORECAST -->
+
+<section class="demand-section">
+
+    <div class="section-heading">
+        <h2>🔮 Product-wise Demand Forecast</h2>
+        <p>Predicted demand and inventory restocking suggestions</p>
+    </div>
+
+    <div id="productDemandForecast" class="forecast-grid">
+        <p>Loading product forecasts...</p>
+    </div>
+
+</section>
+
+    <!-- CHART SECTION -->
+
+    <section class="charts-section">
+
+        <div class="admin-chart">
+
+            <div class="chart-heading">
+
+                <h2>Monthly Sales</h2>
+
+                <p>Sales performance over the months</p>
+
+            </div>
+
+            <canvas id="salesChart"></canvas>
+
+        </div>
+
+
+        <div class="admin-chart">
+
+            <div class="chart-heading">
+
+                <h2>Overall Sales Forecast</h2>
+<p>Historical monthly sales and estimated next-month sales</p>
+            </div>
+
+            <canvas id="forecastChart"></canvas>
+
+        </div>
+
+    </section>
+    <!-- ADD NEW PRODUCT -->
+
+<section class="add-product-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>Add New Product</h2>
+
+            <p>Add products to your inventory</p>
+
+        </div>
+
+    </div>
+
+
+    <form id="productForm" class="product-form">
+
+        <div class="form-group">
+
+            <label>Product Name</label>
+
+            <input
+                type="text"
+                id="productName"
+                placeholder="Enter product name"
+                required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Category</label>
+
+            <select id="productCategory" required>
+
+    <option value="">Select Category</option>
+
+    <option value="Laptop">Laptop</option>
+
+    <option value="Mobile">Mobile</option>
+
+    <option value="Mouse">Mouse</option>
+
+    <option value="Keyboard">Keyboard</option>
+
+    <option value="Headset">Headset</option>
+
+    <option value="Smart Watch">Smart Watch</option>
+
+    <option value="Monitor">Monitor</option>
+
+    <option value="Other">Other</option>
+
+</select>
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Price</label>
+
+            <input
+                type="number"
+                id="productPrice"
+                placeholder="Enter price"
+                required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Stock Quantity</label>
+
+            <input
+                type="number"
+                id="productStock"
+                placeholder="Enter stock quantity"
+                required>
+
+        </div>
+
+
+        <div class="form-group full-width">
+
+            <label>Description</label>
+
+            <textarea
+                id="productDescription"
+                placeholder="Enter product description"
+                rows="4"
+                required></textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Image Filename</label>
+
+            <input
+                type="text"
+                id="productImage"
+                placeholder="Example: laptop.jpg"
+                required>
+
+        </div>
+
+
+        <div class="form-button">
+
+            <button type="submit">
+                + Add Product
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+    <!-- INVENTORY STATUS -->
+
+    <section class="inventory-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Inventory Status</h2>
+
+                <p>Current stock levels and recommendations</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table class="inventory-table">
+
+    <thead>
+
+        <tr>
+
+            <th>Product</th>
+
+            <th>Current Stock</th>
+
+            <th>Sold</th>
+
+            <th>Status</th>
+
+            <th>Recommendation</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody id="inventoryTableBody">
+
+    </tbody>
+
+</table>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHART JAVASCRIPT -->
+
+    
+<script>
+    // Monthly Sales Chart
+
+    let salesChartInstance = null;
+
+    async function loadMonthlySalesChart() {
+        try {
+            const response = await fetch(
+                "http://localhost:8080/orders/monthly-sales"
+            );
+
+            if (!response.ok) {
+                throw new Error("HTTP error: " + response.status);
+            }
+
+            const monthlySales = await response.json();
+
+            const canvas = document.getElementById("salesChart");
+
+            if (!canvas) {
+                throw new Error("Canvas with id salesChart was not found");
+            }
+
+            if (salesChartInstance) {
+                salesChartInstance.destroy();
+            }
+
+            salesChartInstance = new Chart(canvas, {
+                type: "bar",
+                data: {
+                    labels: [
+                        "Jan", "Feb", "Mar", "Apr",
+                        "May", "Jun", "Jul", "Aug",
+                        "Sep", "Oct", "Nov", "Dec"
+                    ],
+                    datasets: [{
+                        label: "Units Sold",
+                        data: monthlySales,
+                        backgroundColor: "#e67e22",
+                        borderColor: "#5d4037",
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            },
+                            title: {
+                                display: true,
+                                text: "Units Sold"
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: "Month"
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true
+                        }
+                    }
+                }
+            });
+
+            console.log(
+                "Monthly sales chart rendered:",
+                monthlySales
+            );
+
+        } catch (error) {
+            console.error("Monthly sales chart error:", error);
+        }
+    }
+
+    loadMonthlySalesChart();
+</script>
+
+
+
+
+<script>
+    // Demand Forecast Chart
+    fetch("http://localhost:8080/orders/monthly-sales")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Failed to load monthly sales");
+            }
+            return response.json();
+        })
+        .then(monthlySales => {
+            // Get the latest three months with recorded sales
+            let recentSales = [];
+
+            for (let i = monthlySales.length - 1; i >= 0; i--) {
+                if (monthlySales[i] > 0) {
+                    recentSales.push(monthlySales[i]);
+                }
+
+                if (recentSales.length === 3) {
+                    break;
+                }
+            }
+
+            // Reverse so the chart displays oldest to newest
+            recentSales.reverse();
+
+            let forecast = 0;
+
+            if (recentSales.length > 0) {
+                let total = 0;
+
+                for (let i = 0; i < recentSales.length; i++) {
+                    total += recentSales[i];
+                }
+
+                forecast = Math.round(total / recentSales.length);
+            }
+
+            const labels = ["Previous Sales", "Next Month Forecast"];
+            const chartData = [
+                ...recentSales,
+                forecast
+            ];
+
+            const monthNames = [
+    "January", "February", "March", "April",
+    "May", "June", "July", "August",
+    "September", "October", "November", "December"
+];
+
+const chartLabels = [];
+
+for (let i = 0; i < monthlySales.length; i++) {
+    if (monthlySales[i] > 0) {
+        chartLabels.push(monthNames[i]);
+    }
+}
+
+// Keep only the latest three month labels
+const recentLabels = chartLabels.slice(-3);
+recentLabels.push("Forecast");
+
+            new Chart(document.getElementById("forecastChart"), {
+                type: "line",
+                data: {
+                    labels: recentLabels,
+                    datasets: [{
+                        label: "Units Sold / Forecast",
+                        data: chartData,
+                        borderColor: "#5d4037",
+                        backgroundColor: "rgba(230,126,0,0.12)",
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        })
+        .catch(error => {
+            console.error("Forecast chart error:", error);
+        });
+</script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

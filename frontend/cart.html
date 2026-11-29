@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>🛒 Smart Inventory System</h2>
+
+    <button class="cart-btn" onclick="window.location='home.html'">
+        Continue Shopping
+    </button>
+
+</nav>
+
+<section class="cart-container">
+
+    <h1>🛒 Your Shopping Cart</h1>
+
+    <div id="cartItems">
+
+    </div>
+
+    <h2 id="emptyCart" style="display:none;">
+        Your cart is empty.
+    </h2>
+
+    <div class="cart-total">
+
+        <h2 id="grandTotal"></h2>
+
+        <button
+            id="checkoutBtn"
+            class="checkout-btn"
+            onclick="window.location.href='checkout.html'">
+
+            Proceed To Checkout
+
+        </button>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+<script>
+
+displayCart();
+
+</script>
+
+</body>
+
+</html>

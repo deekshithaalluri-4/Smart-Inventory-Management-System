@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Inventory System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <h2>Smart Inventory System</h2>
+
+        <div class="nav-right">
+
+    <input
+        type="text"
+        id="search"
+        class="search-box"
+        placeholder="Search products..."
+        onkeyup="searchProducts()">
+
+    <button class="cart-btn"
+            onclick="window.location.href='wishlist.html'">
+        ❤️ Wishlist
+    </button>
+
+    <button class="cart-btn"
+            onclick="window.location.href='cart.html'">
+        🛒 Cart (<span id="cartCount">0</span>)
+    </button>
+    <a href="#" onclick="logout(); return false;">Logout</a>
+
+</div>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <h1>Welcome to Smart Inventory Store</h1>
+
+        <p>
+            Find the best laptops, mobiles and accessories at amazing prices.
+        </p>
+
+    </section>
+
+
+    <!-- ================= CATEGORIES ================= -->
+
+    <section class="categories">
+
+    <button onclick="filterProducts('all')">All</button>
+
+    <button onclick="filterProducts('laptop')">Laptops</button>
+
+    <button onclick="filterProducts('phone')">Mobiles</button>
+
+    <button onclick="filterProducts('keyboard')">Keyboard</button>
+
+    <button onclick="filterProducts('mouse')">Mouse</button>
+
+    <button onclick="filterProducts('accessory')">Accessories</button>
+
+</section>
+
+
+    <!-- ================= PRODUCTS ================= -->
+
+    <!-- ================= PRODUCTS ================= -->
+
+<section class="products" id="productsContainer">
+
+    <!-- Products will be loaded from MySQL using JavaScript -->
+
+</section>
+
+<p id="noProducts" style="display:none;
+ text-align:center;
+ font-size:24px;
+ font-weight:bold;
+ margin:40px;">
+    No Products Found 😔
+</p>
+    <p id="noProducts" style="display:none;
+ text-align:center;
+ font-size:24px;
+ font-weight:bold;
+ margin:40px;">
+    No Products Found 😔
+</p>
+
+
+    <div id="message">
+        Product Added Successfully!
+    </div>
+
+
+    <script src="script.js"></script>
+<footer>
+
+    <h3>Smart Inventory System</h3>
+
+    <p>
+        Manage Inventory Smarter • Shop Faster • Analyze Demand Better
+    </p>
+
+    <p>
+        © 2026 Smart Inventory System. All Rights Reserved.
+    </p>
+
+</footer>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>

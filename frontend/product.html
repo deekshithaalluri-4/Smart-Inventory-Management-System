@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Product Details</title>
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>Smart Inventory System</h2>
+
+    <div class="nav-right">
+
+        <button class="cart-btn" onclick="window.location='home.html'">
+            🏠 Home
+        </button>
+
+        <button class="cart-btn" onclick="viewCart()">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </button>
+
+    </div>
+
+</nav>
+
+<section class="product-details">
+
+    <div class="product-image">
+
+        <img id="productImage" src="">
+
+    </div>
+
+    <div class="product-info">
+
+        <h1 id="productName"></h1>
+
+        <h2 id="productPrice"></h2>
+
+        <p id="productStock"></p>
+
+        <h3>Description</h3>
+
+        <p id="productDescription"></p>
+
+        <h3>Specifications</h3>
+
+        <ul id="productSpecs"></ul>
+
+        <button id="addCartBtn">
+            Add To Cart
+        </button>
+
+        <button
+        class="details-btn"
+        onclick="window.location='home.html'">
+
+            Continue Shopping
+
+        </button>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
